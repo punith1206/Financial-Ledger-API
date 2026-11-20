@@ -18,3 +18,8 @@
 - Added five additional research notes covering ledger design, HTTP idempotency, SHA-256, reconciliation and database concurrency.
 - Completed the initial set of ten research notes for Stage 1.
 - Created ADR-001 documenting the selected Python, FastAPI and SQLite technology stack.
+
+## 20 November 2026
+
+- Improved the HTTP-Idempotency research note: verified idempotent-method semantics against RFC 9110 Section 9.2.2 and separated general HTTP semantics from the SRS-defined Idempotency-Key behaviour.
+- Added SRS references (FR-2, FR-3.5, NFR-2, TQ-1, TQ-4) and source titles with URLs.
