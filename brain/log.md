@@ -25,3 +25,6 @@
 - Reviewed and improved the Double-Entry Bookkeeping research note against the OpenStax source and SRS v1.0.
 - Updated the canonical `Double-Entry-Bookkeeping.md` note with clearer accounting concepts, project relevance and requirement traceability.
 - Verified the canonical note against the revised draft and synchronized its content.
+- Created the Stage 1 review note.
+- Recorded repository setup, CI fixes and collaboration progress.
+- Started final Stage 1 verification.
