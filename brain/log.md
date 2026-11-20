@@ -1,4 +1,3 @@
-
 # Second Brain Activity Log
 
 ## 18 November 2026
@@ -23,3 +22,6 @@
 
 - Improved the HTTP-Idempotency research note: verified idempotent-method semantics against RFC 9110 Section 9.2.2 and separated general HTTP semantics from the SRS-defined Idempotency-Key behaviour.
 - Added SRS references (FR-2, FR-3.5, NFR-2, TQ-1, TQ-4) and source titles with URLs.
+- Reviewed and improved the Double-Entry Bookkeeping research note against the OpenStax source and SRS v1.0.
+- Updated the canonical `Double-Entry-Bookkeeping.md` note with clearer accounting concepts, project relevance and requirement traceability.
+- Verified the canonical note against the revised draft and synchronized its content.
