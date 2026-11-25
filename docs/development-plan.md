@@ -35,8 +35,8 @@ The development phases follow this order:
 | Issue | Assigned Member | Responsibility |
 |---|---|---|
 | #7 | Punith | System architecture and development planning |
-| #8 | Teammate 1 | Database design and ER diagram |
-| #9 | Teammate 2 | UML diagrams and agent skills |
+| #8 | Laksh | Database design and ER diagram |
+| #9 | Rugved | UML diagrams and agent skills |
 
 Implementation responsibilities will be coordinated by the team during the development stage.
 

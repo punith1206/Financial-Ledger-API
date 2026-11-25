@@ -1,0 +1,24 @@
+flowchart TD
+    A([Start]) --> B[Receive transfer request and Idempotency-Key]
+    B --> C[Validate key and request body]
+    C --> D{Request valid?}
+    D -- No --> E[Return validation error]
+    D -- Yes --> F[Begin write transaction with BEGIN IMMEDIATE]
+    F --> G[Calculate request fingerprint and look up key]
+    G --> H{Key already exists?}
+    H -- Yes --> I{Fingerprint matches?}
+    I -- No --> J[Return 422; make no changes]
+    I -- Yes --> K[Return stored response with replay header]
+    H -- No --> L[Check wallets, currency and source balance]
+    L --> M{Transfer valid and funds sufficient?}
+    M -- No --> N[Rollback; return error; do not store key]
+    M -- Yes --> O[Create debit and credit ledger entries]
+    O --> P[Update wallet balances and ledger hash chain]
+    P --> Q[Store idempotency key and original response]
+    Q --> R[Commit transaction]
+    R --> S[Return successful transfer response]
+    E --> T([End])
+    J --> T
+    K --> T
+    N --> T
+    S --> T

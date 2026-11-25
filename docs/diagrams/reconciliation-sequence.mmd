@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    participant A as Administrator
+    participant API as Reconciliation API
+    participant S as Reconciliation Service
+    participant DB as SQLite Database
+    A->>API: GET /v1/admin/reconciliation + X-Admin-Token
+    API->>API: Validate admin token
+    alt Missing or invalid token
+        API-->>A: 401 Unauthorized
+    else Valid token
+        API->>S: Run reconciliation
+        S->>DB: Begin one read transaction
+        S->>DB: Read ledger entries and transactions
+        S->>DB: Read wallet balances
+        S->>S: Check debit/credit totals overall and per transaction
+        S->>S: Compare wallet balances with ledger totals
+        S->>S: Recompute hash chain and find first broken sequence
+        S->>DB: End read transaction
+        S-->>API: PASS/FAIL report and problems
+        API-->>A: 200 OK with reconciliation report
+    end
+    Note over S,DB: Reconciliation is read-only

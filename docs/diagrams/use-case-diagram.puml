@@ -1,0 +1,32 @@
+@startuml
+left to right direction
+
+actor "API Client" as Client
+actor Administrator as Admin
+actor Developer as Dev
+
+rectangle "Financial Ledger & Digital Wallet API" {
+  usecase "Create user" as UC1
+  usecase "Create wallet" as UC2
+  usecase "View wallet balance" as UC3
+  usecase "View wallet ledger entries" as UC4
+  usecase "Transfer funds" as UC5
+  usecase "View transfer" as UC6
+  usecase "Reverse transfer" as UC7
+  usecase "Run ledger reconciliation" as UC8
+  usecase "Check service health" as UC9
+  usecase "Use project agent skills" as UC10
+}
+
+Client --> UC1
+Client --> UC2
+Client --> UC3
+Client --> UC4
+Client --> UC5
+Client --> UC6
+Client --> UC7
+Client --> UC9
+Admin --> UC8
+Dev --> UC10
+
+@enduml

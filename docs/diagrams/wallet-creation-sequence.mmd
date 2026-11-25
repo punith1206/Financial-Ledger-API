@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    participant C as API Client
+    participant API as Wallet API
+    participant S as Wallet Service
+    participant DB as SQLite Database
+    C->>API: POST /v1/wallets
+    API->>API: Validate user, currency and optional opening balance
+    API->>S: Create wallet request
+    S->>DB: BEGIN IMMEDIATE
+    S->>DB: Insert wallet with initial balance
+    alt Opening balance is non-zero
+        S->>DB: Insert opening ledger transaction
+        S->>DB: Insert credit entry for user wallet
+        S->>DB: Insert debit entry for system wallet
+        S->>DB: Update balances and hash chain
+    else Opening balance is zero or omitted
+        Note over S,DB: No opening ledger transaction is required
+    end
+    S->>DB: COMMIT
+    S-->>API: Created wallet
+    API-->>C: 201 Created
+    Note over S,DB: On failure, roll back the complete transaction
