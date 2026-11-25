@@ -1,0 +1,33 @@
+sequenceDiagram
+    autonumber
+    participant C as API Client
+    participant API as Transfer API
+    participant S as Transfer Service
+    participant DB as SQLite Database
+    C->>API: POST /v1/transfers + Idempotency-Key
+    API->>API: Validate header and request body
+    API->>S: Transfer request
+    S->>DB: BEGIN IMMEDIATE
+    S->>DB: Find key and compare request fingerprint
+    alt Same key and same fingerprint
+        DB-->>S: Stored response
+        S->>DB: End read attempt without writes
+        S-->>API: Original response (replayed)
+    else Same key with different fingerprint
+        S->>DB: ROLLBACK
+        S-->>API: 422 Unprocessable Entity
+    else New key
+        S->>DB: Read wallets and source balance
+        alt Wallet/currency invalid or insufficient funds
+            S->>DB: ROLLBACK
+            S-->>API: Error response, key is not stored
+        else Valid transfer
+            S->>DB: Insert ledger transaction
+            S->>DB: Insert debit and credit entries
+            S->>DB: Update wallet balances and hash chain
+            S->>DB: Store key, fingerprint and response
+            S->>DB: COMMIT
+            S-->>API: Created transfer
+        end
+    end
+    API-->>C: HTTP response

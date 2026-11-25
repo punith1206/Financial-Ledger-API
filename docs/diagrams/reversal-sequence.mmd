@@ -1,0 +1,37 @@
+sequenceDiagram
+    autonumber
+    participant C as API Client
+    participant API as Reversal API
+    participant S as Reversal Service
+    participant DB as SQLite Database
+    C->>API: POST /v1/transfers/{id}/reversal + Idempotency-Key
+    API->>API: Validate request and key
+    API->>S: Reverse transfer request
+    S->>DB: BEGIN IMMEDIATE
+    S->>DB: Check idempotency key and request fingerprint
+    alt Replayed request
+        DB-->>S: Return stored response
+        S-->>API: Original response
+    else New request
+        S->>DB: Look up original transfer and its entries
+        S->>DB: Check whether it was already reversed
+        alt Original is missing or already reversed
+            S->>DB: ROLLBACK
+            S-->>API: 404 or 409
+        else Reversal is allowed
+            S->>DB: Check available balance
+            alt Insufficient funds
+                S->>DB: ROLLBACK
+                S-->>API: 422 INSUFFICIENT_FUNDS
+            else Sufficient funds
+                S->>DB: Insert reversal transaction linked to original
+                S->>DB: Insert entries with debit and credit swapped
+                S->>DB: Update balances and hash chain
+                S->>DB: Store idempotency key and response
+                S->>DB: COMMIT
+                S-->>API: Reversal created
+            end
+        end
+    end
+    API-->>C: HTTP response
+    Note over DB: Original ledger records remain unchanged
