@@ -1,0 +1,45 @@
+erDiagram
+    USERS ||--o{ WALLETS : owns
+    WALLETS ||--o{ LEDGER_ENTRIES : has
+    LEDGER_TRANSACTIONS ||--|{ LEDGER_ENTRIES : contains
+    LEDGER_TRANSACTIONS o|--o| LEDGER_TRANSACTIONS : reverses
+    USERS {
+        text id PK
+        text name
+        text email UK
+        text created_at
+    }
+    WALLETS {
+        text id PK
+        text user_id FK
+        text currency
+        integer balance_minor
+        boolean is_system
+        text created_at
+    }
+    LEDGER_TRANSACTIONS {
+        text id PK
+        text type
+        integer amount_minor
+        text currency
+        text reverses_transaction_id FK,UK
+        text created_at
+    }
+    LEDGER_ENTRIES {
+        integer seq PK
+        text transaction_id FK
+        text wallet_id FK
+        text direction
+        integer amount_minor
+        text currency
+        text created_at
+        text prev_hash
+        text entry_hash
+    }
+    IDEMPOTENCY_KEYS {
+        text key PK
+        text request_hash
+        integer response_status
+        text response_body
+        text created_at
+    }
