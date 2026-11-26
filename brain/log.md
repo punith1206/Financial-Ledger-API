@@ -28,3 +28,27 @@
 - Created the Stage 1 review note.
 - Recorded repository setup, CI fixes and collaboration progress.
 - Started final Stage 1 verification.
+
+## 26 November 2026
+
+- Merged the Stage 2 architecture, database design, and UML/agent-skill work through PRs #10, #11 and #12.
+- Updated the architecture and database documentation, traceability matrix and diagrams after review.
+- Recorded Stage 2 completion and remaining implementation work in the project tracking notes.
+- Skill evaluations remain pending.
+
+## 26 November 2026
+
+- Evaluated the `brain-ingest` skill on SQLite read transactions and snapshot consistency.
+- Added `brain/resources/SQLite-Read-Transactions-and-Snapshot-Consistency.md` using official SQLite documentation.
+- Connected the note to FR-5.1–FR-5.6, FR-3.1–FR-3.3 and relevant testing requirements, with particular focus on the single read transaction required by FR-5.6.
+- Added the note to `brain/index.md`.
+
+- Evaluated the `brain-refine` skill on `SQLite-Read-Transactions-and-Snapshot-Consistency.md`.
+- Inspected `AGENTS.md`, the Brain index and activity log, the target note, and the supplied SQLite/concurrency/reconciliation related notes; checked the target note's wikilinks against the supplied note filenames.
+- Confirmed that the target note's snapshot-consistency and single-read-transaction explanation is distinct from the broader transaction, WAL, locking and reconciliation notes; no genuine duplicate warranted merging, and no notes were moved.
+- Found no broken wikilinks in the target note. Its existing index entry and location under `brain/resources/` remain correct, so `brain/index.md` required no change.
+- Checked the note against SRS v1.0, especially FR-5.6 and the complementary write-path requirements FR-3.1–FR-3.3; no conflict was identified. Unique technical details and SQLite source links were preserved.
+- No pull request was created: the supplied materials did not include a Git working repository or remote/branch context.
+- Evaluated the `brain-query` skill against the Financial Ledger & Digital Wallet API SRS and relevant Brain notes; the response correctly used the authoritative requirements and references.
+- Evaluated the `local-check` skill; Ruff, pytest and compile checks passed. Server startup and GET /health were correctly marked BLOCKED because implementation has not started.
+- Completed all four Stage 2 skill evaluations required by TQ-7. Recorded results in `docs/skill-evaluation.md`.

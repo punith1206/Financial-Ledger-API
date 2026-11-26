@@ -25,9 +25,20 @@ A REST API for managing digital wallets and financial transactions using a doubl
 
 ## Current Status
 
-Stage 1 - Requirements and Project Setup
+- Stage 1: Completed.
+- Stage 2: Architecture and design completed and merged.
+- Implementation: Not started.
+- Required skill evaluations: Completed (TQ-7).
 
 ## Related Documents
 
-- Submitted SRS v1.0
-- [[ADR-001-Technology-Stack]]
+- `docs/SRS_Document.pdf`
+- `docs/architecture/`
+- `docs/design/database-design.md`
+- `docs/diagrams/`
+- `docs/development-plan.md`
+- `docs/planning/traceability-matrix.md`
+- [[ADR-001-technology-stack]]
+- [[ADR-002-architecture-style]]
+- [[Stage-1-Review]]
+- [[Stage-2-Review]]

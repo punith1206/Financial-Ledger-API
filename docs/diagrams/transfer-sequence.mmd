@@ -11,7 +11,7 @@ sequenceDiagram
     S->>DB: Find key and compare request fingerprint
     alt Same key and same fingerprint
         DB-->>S: Stored response
-        S->>DB: End read attempt without writes
+        S->>DB: ROLLBACK
         S-->>API: Original response (replayed)
     else Same key with different fingerprint
         S->>DB: ROLLBACK

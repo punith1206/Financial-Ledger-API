@@ -28,6 +28,7 @@ One reserved row represents the system user. The system user owns the internal s
 | `currency` | Wallet currency | Supported currency; part of unique pair |
 | `balance_minor` | Stored balance in minor units | Integer; user-wallet balance cannot be negative |
 | `is_system` | Identifies a system wallet | Boolean-style value |
+| `created_at` | Creation timestamp | UTC |
 
 Required uniqueness: `(user_id, currency)`. System wallets belong to the reserved system user, with one internal wallet per supported currency.
 
@@ -70,7 +71,7 @@ Every transaction has balanced debit and credit entries. Ledger entries are appe
 | `response_body` | Original response body | Required |
 | `created_at` | Creation timestamp | UTC |
 
-The key and response are stored atomically with a successful transfer. A repeated key with the same fingerprint replays the stored response; a different fingerprint is rejected.
+The key and response are stored atomically with a successful transfer or reversal. A repeated key with the same fingerprint replays the stored response; a different fingerprint is rejected.
 
 ## 3. Relationships
 
