@@ -7,8 +7,8 @@ flowchart TD
     F --> G[Calculate request fingerprint and look up key]
     G --> H{Key already exists?}
     H -- Yes --> I{Fingerprint matches?}
-    I -- No --> J[Return 422; make no changes]
-    I -- Yes --> K[Return stored response with replay header]
+    I -- No --> J[Rollback; return 422; make no changes]
+    I -- Yes --> K[Rollback; return stored response with replay header]
     H -- No --> L[Check wallets, currency and source balance]
     L --> M{Transfer valid and funds sufficient?}
     M -- No --> N[Rollback; return error; do not store key]

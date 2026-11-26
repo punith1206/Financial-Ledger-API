@@ -99,19 +99,22 @@ These interfaces allow tests to substitute controlled implementations.
 8. Repositories store the entries, update wallet balances and store the idempotency response.
 9. The transaction is committed or rolled back.
 
-If the same key and request are received again, the original response is returned without creating another transfer. Reusing a key with a different request is rejected.
+If the same key and request are received again, the original response is returned without creating another transfer. Reusing a key with a different request fingerprint is rejected with HTTP 422 Unprocessable Entity.
 
 ### 7.3 Transfer Reversal
 
 1. Reversal API receives the request.
 2. Reversal Service starts the operation.
 3. Transaction Manager starts a write transaction using `BEGIN IMMEDIATE`.
-4. Reversal Rules check whether the original transfer can be reversed and whether it has already been reversed.
-5. Balance Rules verify sufficient funds.
-6. Accounting Logic prepares the reversed debit and credit entries.
-7. Ledger Logic prepares the new reversal entries and hashes.
-8. Repositories store the reversal transaction and update wallet balances.
-9. The transaction is committed or rolled back.
+4. Idempotency Repository checks the key and request fingerprint.
+5. Reversal Rules check whether the original transfer can be reversed and whether it has already been reversed.
+6. Balance Rules verify sufficient funds.
+7. Accounting Logic prepares the reversed debit and credit entries.
+8. Ledger Logic prepares the new reversal entries and hashes.
+9. Repositories store the reversal transaction, ledger entries, updated wallet balances and idempotency response.
+10. The transaction is committed or rolled back.
+
+If the same key and request are received again, the original response is returned without creating another reversal. Reusing a key with a different request fingerprint is rejected with HTTP 422 Unprocessable Entity.
 
 The original ledger records are not modified.
 
@@ -136,6 +139,7 @@ Reconciliation is read-only.
 - Failed operations are rolled back.
 - WAL mode and a 5000-millisecond busy timeout are configured.
 - A database busy timeout results in HTTP 503 with `Retry-After`.
+- Reconciliation checks execute within a single read transaction to ensure a consistent database snapshot.
 
 ## 9. Related Documents
 

@@ -3,7 +3,6 @@ left to right direction
 
 actor "API Client" as Client
 actor Administrator as Admin
-actor Developer as Dev
 
 rectangle "Financial Ledger & Digital Wallet API" {
   usecase "Create user" as UC1
@@ -15,7 +14,6 @@ rectangle "Financial Ledger & Digital Wallet API" {
   usecase "Reverse transfer" as UC7
   usecase "Run ledger reconciliation" as UC8
   usecase "Check service health" as UC9
-  usecase "Use project agent skills" as UC10
 }
 
 Client --> UC1
@@ -27,6 +25,5 @@ Client --> UC6
 Client --> UC7
 Client --> UC9
 Admin --> UC8
-Dev --> UC10
 
 @enduml

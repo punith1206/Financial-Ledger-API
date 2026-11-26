@@ -181,7 +181,7 @@ No external payment gateway or distributed database is required.
 - [[SQLite-Begin-Immediate-and-Locking]]
 - [[SQLite-WAL-Mode]]
 - `docs/architecture/component-design.md`
-- `docs/diagrams/er-diagram.mmd` (Database design, to be added)
+- `docs/diagrams/er-diagram.mmd`
 
 ## 11. Related Requirements
 

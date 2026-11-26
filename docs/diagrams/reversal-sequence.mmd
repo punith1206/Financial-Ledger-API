@@ -9,9 +9,13 @@ sequenceDiagram
     API->>S: Reverse transfer request
     S->>DB: BEGIN IMMEDIATE
     S->>DB: Check idempotency key and request fingerprint
-    alt Replayed request
-        DB-->>S: Return stored response
-        S-->>API: Original response
+    alt Same key and same fingerprint
+        DB-->>S: Stored response
+        S->>DB: ROLLBACK
+        S-->>API: Original response (replayed)
+    else Same key with different fingerprint
+        S->>DB: ROLLBACK
+        S-->>API: 422 Unprocessable Entity
     else New request
         S->>DB: Look up original transfer and its entries
         S->>DB: Check whether it was already reversed

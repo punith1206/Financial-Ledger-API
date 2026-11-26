@@ -16,19 +16,19 @@ This matrix connects the project requirements with their related issues, pull re
 
 | Requirement | GitHub Issue | PR | Verification | Skill / Brain Reference |
 |---|---|---|---|---|
-| SE-2: Architecture and Design | #7, #8, #9 | Pending | Design document review | Architecture and design documents |
-| SE-3: Architecture Decision Records | #7 | Pending | ADR review | Relevant brain notes |
-| SE-4: Development Plan | #7 | Pending | Document review | Development plan |
-| SE-5: Traceability Matrix | #7 | Pending | Matrix review | This document |
-| SE-6: Provider Interfaces | #7 | Pending | Design review | System architecture |
-| SK-2: local-check | #9 | Pending | Skill evaluation | [[SQLite-Transactions]] |
-| SK-3: brain-ingest | Existing Stage 1 work | Existing Stage 1 PR | Skill evaluation | [[Double-Entry-Bookkeeping]] |
-| SK-4: brain-refine | #9 | Pending | Skill evaluation | [[Ledger-Design]] |
-| SK-5: brain-query | #9 | Pending | Skill evaluation | [[Ledger-Reconciliation]] |
+| SE-2: Architecture and Design | #7, #8, #9 | #10, #11, #12 | Completed - reviewed | Architecture and design documents |
+| SE-3: Architecture Decision Records | #7 | #10 | Completed - reviewed | Relevant brain notes |
+| SE-4: Development Plan | #7 | #10 | Completed - reviewed | Development plan |
+| SE-5: Traceability Matrix | #7 | #10 | Completed - reviewed | This document |
+| SE-6: Provider Interfaces | #7 | #10 | Completed - reviewed | System architecture |
+| SK-2: local-check | #9 | #12 | Completed - evaluated | [[SQLite-Transactions]] |
+| SK-3: brain-ingest | Existing Stage 1 work | Existing Stage 1 PR | Completed - evaluated | [[Double-Entry-Bookkeeping]] |
+| SK-4: brain-refine | #8 | #11 | Completed - evaluated; PR step included in final cleanup | [[Ledger-Design]] |
+| SK-5: brain-query | #9 | #12 | Completed - evaluated | [[Ledger-Reconciliation]] |
 
 ## 3. Pending Updates
 
-- Add actual pull request numbers after the Stage 2 pull requests are created.
+
 - Add implementation issues and pull requests when implementation work begins.
 - Update test and skill references as implementation progresses.
 - Record skill evaluation results before each stage submission.

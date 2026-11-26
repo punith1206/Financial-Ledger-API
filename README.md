@@ -32,4 +32,4 @@ A REST API for managing digital wallets and financial transactions using a doubl
 
 ## Project Status
 
-Stage 1 - Requirements and Project Setup
+Stage 2 - Architecture and Design completed. Implementation has not started yet.

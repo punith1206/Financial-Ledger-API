@@ -11,6 +11,7 @@
 - [[SQLite-Transactions]]
 - [[SQLite-WAL-Mode]]
 - [[SQLite-Begin-Immediate-and-Locking]]
+- [[SQLite-Read-Transactions-and-Snapshot-Consistency]]
 - [[SQLite-Triggers-and-Append-Only-Data]]
 - [[Database-Concurrency-and-Race-Conditions]]
 
@@ -26,10 +27,17 @@
 ## Architecture Decision Records
 
 - [[ADR-001-technology-stack]]
+- [[ADR-002-architecture-style]]
+
+## Agent Skills
+
+- `skills/brain-ingest/SKILL.md`
+- `skills/brain-refine/SKILL.md`
+- `skills/brain-query/SKILL.md`
+- `skills/local-check/SKILL.md`
 
 ## Stage Reviews
 
-Stage review notes will be added at the end of each stage.
-
 - [[Stage-1-Review]]
+- [[Stage-2-Review]]
 
