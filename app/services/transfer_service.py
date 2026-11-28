@@ -12,7 +12,7 @@ from app.domain.rules import (
     validate_uuid,
 )
 from app.errors import AppError
-from app.persistence.database import read_transaction,write_transaction
+from app.persistence.database import read_transaction, write_transaction
 from app.persistence.repositories.idempotency_repository import (
     get_idempotency_record,
     insert_idempotency_record,
