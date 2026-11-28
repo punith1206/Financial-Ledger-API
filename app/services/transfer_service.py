@@ -12,7 +12,7 @@ from app.domain.rules import (
     validate_uuid,
 )
 from app.errors import AppError
-from app.persistence.database import write_transaction
+from app.persistence.database import read_transaction,write_transaction
 from app.persistence.repositories.idempotency_repository import (
     get_idempotency_record,
     insert_idempotency_record,
@@ -20,8 +20,12 @@ from app.persistence.repositories.idempotency_repository import (
 from app.persistence.repositories.ledger_entry_repository import (
     get_last_entry_hash,
     insert_ledger_entries,
+    list_entries_by_transaction,
 )
-from app.persistence.repositories.transaction_repository import create_transaction
+from app.persistence.repositories.transaction_repository import (
+    create_transaction,
+    get_transaction_by_id,
+)
 from app.persistence.repositories.wallet_repository import (
     get_wallet_by_id,
     update_wallet_balance,
@@ -41,6 +45,44 @@ class TransferService:
         self.clock_provider = clock_provider
         self.id_provider = id_provider
         self.settings = settings
+
+    def get_transfer(self, transfer_id: str) -> dict[str, Any]:
+            valid_transfer_id = validate_uuid(transfer_id, "transfer_id")
+
+            with closing(self.db_provider.get_connection()) as conn, read_transaction(conn):
+                transaction = get_transaction_by_id(conn, valid_transfer_id)
+                if transaction is None or transaction.type != "transfer":
+                    raise AppError(404, "NOT_FOUND", "Transfer not found.")
+
+                entries = list_entries_by_transaction(conn, transaction.id)
+                debit_entry = next((entry for entry in entries if entry.direction == "DEBIT"), None)
+                credit_entry = next((entry for entry in entries if entry.direction == "CREDIT"), None)
+                if debit_entry is None or credit_entry is None:
+                    raise AppError(500, "INTERNAL_ERROR", "Transfer ledger entries are incomplete.")
+
+                return {
+                    "id": transaction.id,
+                    "type": transaction.type,
+                    "source_wallet_id": debit_entry.wallet_id,
+                    "destination_wallet_id": credit_entry.wallet_id,
+                    "amount_minor": transaction.amount_minor,
+                    "currency": transaction.currency,
+                    "created_at": transaction.created_at,
+                    "entries": [
+                        {
+                            "seq": entry.seq,
+                            "transaction_id": entry.transaction_id,
+                            "wallet_id": entry.wallet_id,
+                            "direction": entry.direction,
+                            "amount_minor": entry.amount_minor,
+                            "currency": entry.currency,
+                            "created_at": entry.created_at,
+                            "prev_hash": entry.prev_hash,
+                            "entry_hash": entry.entry_hash,
+                        }
+                        for entry in entries
+                    ],
+                }
 
     def create_transfer(
         self,

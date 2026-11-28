@@ -225,3 +225,58 @@ def test_transfer_rejects_malformed_wallet_ids_and_amounts(client: TestClient) -
         )
         assert response.status_code == 400
         assert response.json()["code"] == "BAD_REQUEST"
+
+def test_get_transfer_returns_transaction_and_ledger_entries(client: TestClient) -> None:
+    source_id = _create_wallet(
+        client,
+        name="Alice",
+        email="alice-api-get-transfer@example.com",
+        balance=500,
+    )
+    destination_id = _create_wallet(
+        client,
+        name="Bob",
+        email="bob-api-get-transfer@example.com",
+    )
+    created = client.post(
+        "/v1/transfers",
+        json=_transfer_body(source_id, destination_id, 125),
+        headers={"Idempotency-Key": "api-get-transfer"},
+    )
+    assert created.status_code == 201
+
+    fetched = client.get(f"/v1/transfers/{created.json()['id']}")
+
+    assert fetched.status_code == 200
+    assert fetched.json() == created.json()
+    assert fetched.json()["source_wallet_id"] == source_id
+    assert fetched.json()["destination_wallet_id"] == destination_id
+    assert len(fetched.json()["entries"]) == 2
+
+
+def test_get_transfer_returns_404_for_unknown_or_non_transfer_id(client: TestClient) -> None:
+    user_id = client.post(
+        "/v1/users",
+        json={"name": "Alice", "email": "alice-api-opening-tx@example.com"},
+    ).json()["id"]
+    wallet_id = client.post(
+        "/v1/wallets",
+        json={"user_id": user_id, "currency": "INR", "opening_balance_minor": 75},
+    ).json()["id"]
+    opening_entries = client.get(f"/v1/wallets/{wallet_id}/entries").json()["entries"]
+    opening_transaction_id = opening_entries[0]["transaction_id"]
+
+    unknown = client.get(f"/v1/transfers/{uuid.uuid4()}")
+    opening = client.get(f"/v1/transfers/{opening_transaction_id}")
+
+    assert unknown.status_code == 404
+    assert unknown.json()["code"] == "NOT_FOUND"
+    assert opening.status_code == 404
+    assert opening.json()["code"] == "NOT_FOUND"
+
+
+def test_get_transfer_rejects_malformed_id(client: TestClient) -> None:
+    response = client.get("/v1/transfers/not-a-uuid")
+
+    assert response.status_code == 400
+    assert response.json()["code"] == "BAD_REQUEST"

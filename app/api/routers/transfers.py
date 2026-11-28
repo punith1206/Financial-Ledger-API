@@ -65,3 +65,8 @@ def create_transfer_endpoint(
         response.headers["Idempotent-Replayed"] = "true"
     response.status_code = status_code
     return TransferResponse.model_validate(body)
+
+@router.get("/{transfer_id}", response_model=TransferResponse)
+def get_transfer_endpoint(transfer_id: str, request: Request) -> TransferResponse:
+    body = _service(request).get_transfer(transfer_id)
+    return TransferResponse.model_validate(body)
