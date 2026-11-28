@@ -14,7 +14,7 @@ def test_required_directories_exist():
         "brain/archive",
         "docs/adr",
         "skills/brain-ingest",
-        "src",
+        "app",
         "tests",
     ]
 
