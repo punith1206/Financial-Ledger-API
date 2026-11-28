@@ -91,7 +91,7 @@ def create_app(
         return {"status": "ok"}
 
     app.include_router(users_router, prefix="/v1")
-    
+
 
     return app
 
