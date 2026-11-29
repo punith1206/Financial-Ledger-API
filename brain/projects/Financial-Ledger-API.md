@@ -27,8 +27,11 @@ A REST API for managing digital wallets and financial transactions using a doubl
 
 - Stage 1: Completed.
 - Stage 2: Architecture and design completed and merged.
-- Implementation: Not started.
-- Required skill evaluations: Completed (TQ-7).
+- Stage 3: Core implementation and OpenAPI documentation completed and merged through PRs #32-#36.
+- Stage 3 review and defect log: Recorded locally in [[Stage-3-Review]].
+- Current local documentation, skill-evaluation and CI changes are not yet submitted.
+- Stage 4 demonstration and release deliverables remain.
+- Required skill evaluations: Recorded under TQ-7, including the SK-1 evaluation.
 
 ## Related Documents
 
@@ -38,6 +41,7 @@ A REST API for managing digital wallets and financial transactions using a doubl
 - `docs/diagrams/`
 - `docs/development-plan.md`
 - `docs/planning/traceability-matrix.md`
+- [[Stage-3-Review]]
 - [[ADR-001-technology-stack]]
 - [[ADR-002-architecture-style]]
 - [[Stage-1-Review]]

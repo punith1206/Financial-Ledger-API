@@ -35,9 +35,11 @@
 - `skills/brain-refine/SKILL.md`
 - `skills/brain-query/SKILL.md`
 - `skills/local-check/SKILL.md`
+- `skills/simulate-transfer/SKILL.md`
 
 ## Stage Reviews
 
 - [[Stage-1-Review]]
 - [[Stage-2-Review]]
+- [[Stage-3-Review]]
 
