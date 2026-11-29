@@ -2,9 +2,7 @@
 
 All notable changes to the Financial Ledger & Digital Wallet API are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
-
-These changes are intended for the first 1.0.0 release. When it is tagged, keep this section and add a `[1.0.0] - YYYY-MM-DD` section below it.
+## [1.0.0] - 2026-11-29
 
 ### Added
 
