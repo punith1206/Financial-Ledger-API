@@ -5,6 +5,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.api.routers.admin import router as admin_router
 from app.api.routers.transfers import router as transfers_router
 from app.api.routers.users import router as users_router
 from app.api.routers.wallets import router as wallets_router
@@ -32,6 +33,7 @@ def error_response(
         content={"code": code, "message": message},
         headers=headers,
     )
+
 
 def create_app(
     settings: Settings | None = None,
@@ -95,7 +97,7 @@ def create_app(
     app.include_router(users_router, prefix="/v1")
     app.include_router(wallets_router, prefix="/v1")
     app.include_router(transfers_router, prefix="/v1")
-
+    app.include_router(admin_router, prefix="/v1")
 
     return app
 

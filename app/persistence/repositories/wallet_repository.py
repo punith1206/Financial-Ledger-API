@@ -85,6 +85,14 @@ def get_system_wallet(conn: sqlite3.Connection, currency: str) -> WalletRecord |
     return None if row is None else _row_to_wallet(row)
 
 
+def list_wallets(conn: sqlite3.Connection) -> list[WalletRecord]:
+    rows = conn.execute(
+        "SELECT id, user_id, currency, balance_minor, is_system, created_at "
+        "FROM wallets ORDER BY id ASC"
+    ).fetchall()
+    return [_row_to_wallet(row) for row in rows]
+
+
 def update_wallet_balance(
     conn: sqlite3.Connection,
     wallet_id: str,
