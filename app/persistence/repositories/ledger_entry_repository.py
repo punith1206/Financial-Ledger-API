@@ -90,6 +90,14 @@ def list_entries_by_transaction(
     return [_row_to_entry(row) for row in rows]
 
 
+def list_entries_by_sequence(conn: sqlite3.Connection) -> list[LedgerEntryRecord]:
+    rows = conn.execute(
+        "SELECT seq, transaction_id, wallet_id, direction, amount_minor, currency, "
+        "created_at, prev_hash, entry_hash FROM ledger_entries ORDER BY seq ASC"
+    ).fetchall()
+    return [_row_to_entry(row) for row in rows]
+
+
 def list_entries_by_wallet(
     conn: sqlite3.Connection,
     wallet_id: str,

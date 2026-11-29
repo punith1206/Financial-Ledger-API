@@ -68,6 +68,14 @@ def get_transaction_by_id(
     return None if row is None else _row_to_transaction(row)
 
 
+def list_transactions(conn: sqlite3.Connection) -> list[TransactionRecord]:
+    rows = conn.execute(
+        "SELECT id, type, amount_minor, currency, reverses_transaction_id, created_at "
+        "FROM ledger_transactions ORDER BY id ASC"
+    ).fetchall()
+    return [_row_to_transaction(row) for row in rows]
+
+
 def has_reversal(conn: sqlite3.Connection, transaction_id: str) -> bool:
     row = conn.execute(
         "SELECT 1 FROM ledger_transactions WHERE reverses_transaction_id = ? LIMIT 1",

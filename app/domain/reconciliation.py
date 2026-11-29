@@ -29,6 +29,14 @@ class LedgerEntrySnapshot:
 
 
 @dataclass(frozen=True)
+class TransactionSnapshot:
+    id: str
+    type: str
+    amount_minor: int
+    currency: str
+
+
+@dataclass(frozen=True)
 class ReconciliationProblem:
     code: str
     message: str
@@ -51,6 +59,7 @@ class ReconciliationReport:
 def reconcile_ledger(
     wallets: Sequence[WalletSnapshot],
     entries: Sequence[LedgerEntrySnapshot],
+    transactions: Sequence[TransactionSnapshot] | None = None,
 ) -> ReconciliationReport:
     problems: list[ReconciliationProblem] = []
     wallet_by_id = {wallet.id: wallet for wallet in wallets}
@@ -122,6 +131,26 @@ def reconcile_ledger(
             currency_credits[entry.currency] += entry.amount_minor
             transaction_total[1] += entry.amount_minor
             wallet_net[entry.wallet_id] += entry.amount_minor
+
+    if transactions is not None:
+        transaction_by_id = {transaction.id: transaction for transaction in transactions}
+        entry_transaction_ids = {entry.transaction_id for entry in entries}
+        for transaction_id in sorted(entry_transaction_ids - transaction_by_id.keys()):
+            problems.append(
+                ReconciliationProblem(
+                    code="TRANSACTION_NOT_FOUND",
+                    message="Ledger entry references a transaction that does not exist.",
+                    transaction_id=transaction_id,
+                )
+            )
+        for transaction_id in sorted(transaction_by_id.keys() - entry_transaction_ids):
+            problems.append(
+                ReconciliationProblem(
+                    code="TRANSACTION_WITHOUT_ENTRIES",
+                    message="Transaction has no ledger entries.",
+                    transaction_id=transaction_id,
+                )
+            )
 
     for currency in sorted(set(currency_debits) | set(currency_credits)):
         debits = currency_debits[currency]
