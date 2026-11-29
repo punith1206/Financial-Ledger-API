@@ -1,10 +1,12 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException
 
+from app.api.openapi import install_openapi
 from app.api.routers.admin import router as admin_router
 from app.api.routers.transfers import router as transfers_router
 from app.api.routers.users import router as users_router
@@ -90,7 +92,7 @@ def create_app(
     async def handle_unexpected_error(_request: Request, _exc: Exception) -> JSONResponse:
         return error_response(500, "INTERNAL_ERROR", "Internal server error.")
 
-    @app.get("/health")
+    @app.get("/health", tags=["system"], summary="Liveness check")
     def health() -> dict[str, str]:
         return {"status": "ok"}
 
@@ -98,6 +100,8 @@ def create_app(
     app.include_router(wallets_router, prefix="/v1")
     app.include_router(transfers_router, prefix="/v1")
     app.include_router(admin_router, prefix="/v1")
+
+    install_openapi(app)
 
     return app
 

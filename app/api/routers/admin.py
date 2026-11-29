@@ -4,6 +4,7 @@ from typing import Literal
 from fastapi import APIRouter, Header, Request
 from pydantic import BaseModel
 
+from app.api.openapi import error_responses
 from app.errors import AppError
 from app.services.reconciliation_service import ReconciliationService
 
@@ -28,10 +29,19 @@ class ReconciliationResponse(BaseModel):
     problems: list[ReconciliationProblemResponse]
 
 
-@router.get("/reconciliation", response_model=ReconciliationResponse)
+@router.get(
+    "/reconciliation",
+    response_model=ReconciliationResponse,
+    summary="Reconcile the ledger",
+    description="Read-only. Checks debits = credits, wallet balances vs ledger sums, and "
+    "the hash chain. Returns PASS or FAIL with a list of problems.",
+    responses=error_responses(401, 503),
+)
 def get_reconciliation_endpoint(
     request: Request,
-    admin_token: str | None = Header(default=None, alias="X-Admin-Token"),
+    admin_token: str | None = Header(
+        default=None, alias="X-Admin-Token", description="Required. The server's admin token."
+    ),
 ) -> ReconciliationResponse:
     configured_token = request.app.state.settings.admin_token
     if (
