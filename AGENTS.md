@@ -22,7 +22,7 @@ Financial Ledger & Digital Wallet API
 - Git and GitHub
 
 ## Project Structure
-- `src/` - Application source code
+- `app/` - Application source code
 - `tests/` - Automated tests
 - `docs/` - Project documentation and ADRs
 - `brain/` - Second Brain using PARA organization

@@ -61,3 +61,5 @@
 - Reviewed implementation PRs #32-#36: all are merged, have an approved review and passed their GitHub Actions test check.
 - Ran the current project checks: 82 pytest tests passed, Ruff passed, project documentation validation passed, compilation passed and `git diff --check` passed.
 - Recorded the Stage 3 implementation review and D-001 reconciliation defect resolution in `brain/projects/Stage-3-Review.md`.
+- Re-ran the `local-check` skill on Ubuntu Linux: Ruff, compilation, project documentation validation, 82 pytest tests, server startup and `GET /health` all passed. Replaced the stale Stage 2 evaluation in `docs/skill-evaluation.md`.
+- Corrected the application source directory in `AGENTS.md` from `src/` to `app/`.

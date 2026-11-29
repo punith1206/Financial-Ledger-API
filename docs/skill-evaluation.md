@@ -53,18 +53,20 @@
 
 ## 4. local-check
 
-**Status: PASS (server checks blocked by implementation status)**
+**Status: PASS**
 
-**Test:** Executed the local project validation workflow on Windows PowerShell.
+**Test:** Executed the local project validation workflow on 29 November 2026 on Ubuntu Linux (Python 3.12.3, pytest 8.4.2) from the repository root, using a throwaway SQLite database (`check-ledger.db`) and a throwaway admin token.
 
 **Evaluation:**
-- Ruff lint: PASS — all checks passed.
-- Automated tests: PASS — 2 tests passed.
-- Python compilation: PASS — executed `py -m compileall -q src tests`, the Windows Python launcher equivalent of the CI command.
-- Server startup: BLOCKED / NOT IMPLEMENTED — application source code and a documented startup command are not available.
-- GET /health: BLOCKED / NOT IMPLEMENTED — server is not implemented.
+- Ruff lint (`python3 -m ruff check app tests tools`): PASS — all checks passed.
+- Python compilation (`python3 -m compileall -q app tests tools`): PASS — no errors.
+- Project documentation validation (`python3 -m tools.validate_project_docs`): PASS — validated 5 skills and 17 Brain notes.
+- Automated tests (`python3 -m pytest`): PASS — 82 passed, 1 non-blocking Starlette/httpx deprecation warning.
+- Server startup (`python -m uvicorn app.main:app --host 127.0.0.1 --port 8000`): PASS — application startup completed.
+- `GET /health`: PASS — HTTP 200 OK.
+- Cleanup: PASS — server stopped and the temporary database was not retained.
 
-**Observation:** The `python` command is not recognized on this Windows system. The Python launcher `py` is available. The virtual environment executable also completed the compilation check successfully. The skill correctly identified the unimplemented server checks without inventing commands.
+**Observation:** This re-run replaces the Stage 2 evaluation, in which server checks were BLOCKED because the application was not yet implemented. No write endpoints were called and the admin token was not included in the output.
 
 
 ## 5. simulate-transfer
