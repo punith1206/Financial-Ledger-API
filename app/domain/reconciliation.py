@@ -206,18 +206,21 @@ def reconcile_ledger(
             )
 
     ordered_entries = sorted(entries, key=lambda entry: entry.seq)
-    if ordered_entries and ordered_entries[0].seq != 1:
-        first = ordered_entries[0]
-        problems.append(
-            ReconciliationProblem(
-                code="HASH_SEQUENCE_GAP",
-                message="The first ledger entry must have sequence number 1.",
-                transaction_id=first.transaction_id,
-                entry_seq=first.seq,
-                expected=1,
-                actual=first.seq,
+    expected_sequence = 1
+    for entry in ordered_entries:
+        if entry.seq != expected_sequence:
+            problems.append(
+                ReconciliationProblem(
+                    code="HASH_SEQUENCE_GAP",
+                    message="Ledger entry sequence numbers must be continuous from 1.",
+                    transaction_id=entry.transaction_id,
+                    entry_seq=entry.seq,
+                    expected=expected_sequence,
+                    actual=entry.seq,
+                )
             )
-        )
+            break
+        expected_sequence += 1
 
     expected_prev_hash = GENESIS_PREV_HASH
     hash_chain_problem_found = False
