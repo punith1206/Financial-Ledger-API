@@ -28,8 +28,8 @@ A REST API for managing digital wallets and financial transactions using a doubl
 - Stage 1: Completed.
 - Stage 2: Architecture and design completed and merged.
 - Stage 3: Core implementation and OpenAPI documentation completed and merged through PRs #32-#36.
-- Stage 3 review and defect log: Recorded locally in [[Stage-3-Review]].
-- Current local documentation, skill-evaluation and CI changes are not yet submitted.
+- Stage 3 review and defect log: Recorded in [[Stage-3-Review]] and merged in PR #38.
+- Stage 3 closeout (simulate-transfer skill, documentation validation and CI checks): merged in PR #38.
 - Stage 4 demonstration and release deliverables remain.
 - Required skill evaluations: Recorded under TQ-7, including the SK-1 evaluation.
 

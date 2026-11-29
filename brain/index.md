@@ -28,6 +28,8 @@
 
 - [[ADR-001-technology-stack]]
 - [[ADR-002-architecture-style]]
+- [[ADR-003-concurrency-control]]
+- [[ADR-004-idempotency-and-ledger-hash-chain]]
 
 ## Agent Skills
 
@@ -43,3 +45,10 @@
 - [[Stage-2-Review]]
 - [[Stage-3-Review]]
 
+## AI Sessions
+
+- [[AI-Session-Stage-2-Design-and-Documentation]]
+- [[AI-Session-Remaining-Project-Work]]
+- [[AI-Session-Code-Review-and-Freeze]]
+- [[AI-Session-OpenAPI-Review]]
+- [[AI-Session-Stage-3-Review]]

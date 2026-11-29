@@ -21,8 +21,8 @@ This matrix connects the project requirements with their related issues, pull re
 | SE-4: Development Plan | [#7](https://github.com/punith1206/Financial-Ledger-API/issues/7) | [#10](https://github.com/punith1206/Financial-Ledger-API/pull/10) | Completed - reviewed | Development plan |
 | SE-5: Traceability Matrix | [#7](https://github.com/punith1206/Financial-Ledger-API/issues/7) | [#10](https://github.com/punith1206/Financial-Ledger-API/pull/10), [#13](https://github.com/punith1206/Financial-Ledger-API/pull/13) | Completed - reviewed | This document |
 | SE-6: Provider Interfaces | [#7](https://github.com/punith1206/Financial-Ledger-API/issues/7) | [#10](https://github.com/punith1206/Financial-Ledger-API/pull/10) | Completed - reviewed | System architecture |
-| SK-1: simulate-transfer | No issue created | Local changes; no PR submitted | PASS - evaluated under TQ-7; [evaluation](../skill-evaluation.md) | [SKILL.md](../../skills/simulate-transfer/SKILL.md); [[HTTP-Idempotency]], [[Ledger-Design]], [[Ledger-Reconciliation]] |
-| SK-2: local-check | [#9](https://github.com/punith1206/Financial-Ledger-API/issues/9) | [#12](https://github.com/punith1206/Financial-Ledger-API/pull/12) | Evaluated under TQ-7; server checks were blocked at evaluation time, before implementation | [[SQLite-Transactions]] |
+| SK-1: simulate-transfer | [#37](https://github.com/punith1206/Financial-Ledger-API/issues/37) | [#38](https://github.com/punith1206/Financial-Ledger-API/pull/38) | PASS - evaluated under TQ-7; [evaluation](../skill-evaluation.md) | [SKILL.md](../../skills/simulate-transfer/SKILL.md); [[HTTP-Idempotency]], [[Ledger-Design]], [[Ledger-Reconciliation]] |
+| SK-2: local-check | [#9](https://github.com/punith1206/Financial-Ledger-API/issues/9), [#37](https://github.com/punith1206/Financial-Ledger-API/issues/37) | [#12](https://github.com/punith1206/Financial-Ledger-API/pull/12), [#38](https://github.com/punith1206/Financial-Ledger-API/pull/38) | PASS - re-evaluated under TQ-7 after implementation (tests, startup and `GET /health` all passed) | [[SQLite-Transactions]] |
 | SK-3: brain-ingest | Existing Stage 1 work | Existing Stage 1 PR | Completed - evaluated under TQ-7 | [[Double-Entry-Bookkeeping]] |
 | SK-4: brain-refine | [#8](https://github.com/punith1206/Financial-Ledger-API/issues/8) | [#11](https://github.com/punith1206/Financial-Ledger-API/pull/11) | PASS under TQ-7; evaluation report notes the PR step was pending | [[Ledger-Design]] |
 | SK-5: brain-query | [#9](https://github.com/punith1206/Financial-Ledger-API/issues/9) | [#12](https://github.com/punith1206/Financial-Ledger-API/pull/12) | Completed - evaluated under TQ-7 | [[Ledger-Reconciliation]] |
@@ -30,5 +30,5 @@ This matrix connects the project requirements with their related issues, pull re
 ## 3. Traceability Notes
 
 - The implementation issues and PRs in Section 1 are closed and merged.
-- The SK-1 skill and its passing evaluation are currently local changes; they do not yet have issue or PR references.
+- The SK-1 skill, the doc validator and the Stage 3 closeout docs were added in issue #37 and merged in PR #38.
 - Keep this matrix current as work, tests, skill evaluations and Brain notes are added or changed.

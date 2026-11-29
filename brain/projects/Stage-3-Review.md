@@ -2,7 +2,7 @@
 
 ## Stage Summary
 
-Core API implementation and OpenAPI documentation are complete and merged through PRs #32-#36. This review was prepared on 29 November 2026. Local closeout changes described here are not part of those merged pull requests.
+Core API implementation and OpenAPI documentation are complete and merged through PRs #32-#36. The Stage 3 closeout (the `simulate-transfer` skill, project documentation validation, CI checks, skill evaluations and this review) was merged in [PR #38](https://github.com/punith1206/Financial-Ledger-API/pull/38). This review was prepared on 29 November 2026.
 
 ## Completed Deliverables
 
@@ -58,11 +58,11 @@ No unresolved defects were identified by the current automated test run and revi
 
 ## Review Notes
 
-- Current local documentation, skill-evaluation and CI changes remain unsubmitted and are not represented by PRs #32-#36.
+- - The closeout documentation, skill-evaluation and CI changes were submitted and merged in PR #38 (issue #37).
 - Stage 4 demonstration and release deliverables remain.
 
 ## Stage Status
 
 Core implementation and API documentation: completed and merged.
 
-Stage 3 review: recorded locally.
+Stage 3 review: completed and merged in PR #38.

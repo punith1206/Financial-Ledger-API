@@ -63,3 +63,6 @@
 - Recorded the Stage 3 implementation review and D-001 reconciliation defect resolution in `brain/projects/Stage-3-Review.md`.
 - Re-ran the `local-check` skill on Ubuntu Linux: Ruff, compilation, project documentation validation, 82 pytest tests, server startup and `GET /health` all passed. Replaced the stale Stage 2 evaluation in `docs/skill-evaluation.md`.
 - Corrected the application source directory in `AGENTS.md` from `src/` to `app/`.
+- Added `docs/testing/test-plan.md` with the test strategy, CI plan, TQ-1 to TQ-9 mapping and results.
+- Updated the traceability matrix and Stage 3 notes after PR #38 merged.
+- Added [[ADR-003-concurrency-control]] and [[ADR-004-idempotency-and-ledger-hash-chain]], citing the concurrency, idempotency and hashing research notes.
