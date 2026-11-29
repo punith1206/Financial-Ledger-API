@@ -52,3 +52,12 @@
 - Evaluated the `brain-query` skill against the Financial Ledger & Digital Wallet API SRS and relevant Brain notes; the response correctly used the authoritative requirements and references.
 - Evaluated the `local-check` skill; Ruff, pytest and compile checks passed. Server startup and GET /health were correctly marked BLOCKED because implementation has not started.
 - Completed all four Stage 2 skill evaluations required by TQ-7. Recorded results in `docs/skill-evaluation.md`.
+
+## 29 November 2026
+
+- Added the `simulate-transfer` skill for SRS SK-1 and listed it in `brain/index.md`.
+- Evaluated `simulate-transfer` against an isolated temporary SQLite database: health, wallet initialization, idempotent replay, concurrent spending and reconciliation all passed.
+- Recorded the TQ-7 evaluation in `docs/skill-evaluation.md`; stopped the local server and removed the temporary database after the run.
+- Reviewed implementation PRs #32-#36: all are merged, have an approved review and passed their GitHub Actions test check.
+- Ran the current project checks: 82 pytest tests passed, Ruff passed, project documentation validation passed, compilation passed and `git diff --check` passed.
+- Recorded the Stage 3 implementation review and D-001 reconciliation defect resolution in `brain/projects/Stage-3-Review.md`.

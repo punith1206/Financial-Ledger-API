@@ -1,35 +1,126 @@
-
 # Financial Ledger & Digital Wallet API
 
-A REST API for managing digital wallets and financial transactions using a double-entry ledger.
+A REST API for managing users, currency wallets and transfers using a double-entry ledger. The API supports idempotent transfers, concurrent transaction safety, immutable ledger entries, transfer reversals and ledger reconciliation.
 
-## Technology Stack
+## Requirements
 
-- Python 3.12+
-- FastAPI
-- SQLite
-- Uvicorn
-- Pydantic
-- pytest
-- GitHub Actions
+- Python 3.12 or newer
+- Git
 
-## Project Features
+## Set up the environment
 
-1. Wallet Initialization
-2. Idempotent Transfers
-3. Concurrent Transaction Safety
-4. Immutable Audit Trail and Reversals
-5. Ledger Reconciliation
+### Windows (PowerShell)
 
-## Project Structure
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements-dev.txt
+```
 
-- `src/` - Application source code
-- `tests/` - Automated tests
-- `brain/` - Obsidian Second Brain
-- `docs/` - Architecture and design documents
-- `skills/` - Agent skills
-- `.github/workflows/` - CI workflows
+If PowerShell prevents environment activation, run commands through `.\.venv\Scripts\python.exe` instead.
 
-## Project Status
+### macOS and Linux
 
-Stage 2 - Architecture and Design completed. Implementation has not started yet.
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements-dev.txt
+```
+
+## Run checks
+
+From the activated environment at the repository root:
+
+```sh
+python -m pytest
+python -m ruff check app tests tools
+python -m tools.validate_project_docs
+python -m compileall -q app tests tools
+```
+
+## Run the API locally
+
+Use a new local database file so the application does not open or modify an existing `ledger.db`. SQLite files are ignored by Git.
+
+### Windows (PowerShell)
+
+```powershell
+$env:DATABASE_PATH = ".\local-ledger.db"
+$env:ADMIN_TOKEN = "replace-with-a-local-only-token"
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+### macOS and Linux
+
+```sh
+export DATABASE_PATH=./local-ledger.db
+export ADMIN_TOKEN='replace-with-a-local-only-token'
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Check that the server is running:
+
+- Health: <http://127.0.0.1:8000/health>
+- Interactive API documentation: <http://127.0.0.1:8000/docs>
+- Live OpenAPI schema: <http://127.0.0.1:8000/openapi.json>
+
+The checked-in API specification is [docs/openapi.json](./docs/openapi.json).
+
+## Quick API example
+
+Create a user:
+
+```sh
+curl -X POST http://127.0.0.1:8000/v1/users -H "Content-Type: application/json" -d '{"name":"Alice","email":"alice@example.test"}'
+```
+
+Create a wallet for that user with an opening balance of 10,000 paise (INR 100):
+
+```sh
+curl -X POST http://127.0.0.1:8000/v1/wallets -H "Content-Type: application/json" -d '{"user_id":"<alice-user-id>","currency":"INR","opening_balance_minor":10000}'
+```
+
+Create a second user and a zero-balance INR wallet by repeating these requests with a different email and user ID. Then transfer 250 paise from Alice to that wallet:
+
+```sh
+curl -X POST http://127.0.0.1:8000/v1/transfers -H "Content-Type: application/json" -H "Idempotency-Key: demo-transfer-001" -d '{"source_wallet_id":"<alice-wallet-id>","destination_wallet_id":"<destination-wallet-id>","amount_minor":250,"currency":"INR"}'
+```
+
+To safely retry this transfer, send the exact same body with the same `Idempotency-Key`. The API returns the original response with `Idempotent-Replayed: true`; using the key for a different request returns `422`.
+
+Get a wallet balance with `GET /v1/wallets/{wallet_id}`. To reconcile, send `GET /v1/admin/reconciliation` with the `X-Admin-Token` header set to the same local token configured for the server. Never send real credentials to a public or production service.
+
+## Endpoints
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/health` | Liveness check |
+| `POST` | `/v1/users` | Create a user |
+| `POST` | `/v1/wallets` | Create a wallet and optional opening balance |
+| `GET` | `/v1/wallets/{wallet_id}` | Get a wallet and its balance |
+| `GET` | `/v1/wallets/{wallet_id}/entries` | List wallet ledger entries; supports `limit` and `offset` |
+| `POST` | `/v1/transfers` | Create an idempotent transfer; requires `Idempotency-Key` |
+| `GET` | `/v1/transfers/{transfer_id}` | Get a transfer and its ledger entries |
+| `POST` | `/v1/transfers/{transfer_id}/reversal` | Reverse a transfer once; requires `Idempotency-Key` |
+| `GET` | `/v1/admin/reconciliation` | Reconcile the ledger; requires `X-Admin-Token` |
+
+Supported currencies are INR and USD. All monetary amounts are integer minor units (paise or cents), not decimal values. Invalid request input returns a JSON error with `code` and `message`; transfers that exceed the available balance return `422 INSUFFICIENT_FUNDS`.
+
+## Project structure
+
+- `app/` - FastAPI application, domain logic, services and SQLite persistence
+- `tests/` - pytest unit, integration and API tests
+- `docs/` - SRS, architecture, design, API specification and project planning
+- `brain/` - Project Second Brain, organized using PARA
+- `skills/` - Project-specific agent skills
+- `.github/workflows/` - GitHub Actions CI
+
+## Team
+
+| Name | Roll number |
+|---|---|
+| Laksh Chovatiya | BT2024056 |
+| Punith Reddy | IMT2024041 |
+| Jadai Sai Rugved | IMT2024051 |

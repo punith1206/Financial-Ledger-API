@@ -65,3 +65,21 @@
 - GET /health: BLOCKED / NOT IMPLEMENTED — server is not implemented.
 
 **Observation:** The `python` command is not recognized on this Windows system. The Python launcher `py` is available. The virtual environment executable also completed the compilation check successfully. The skill correctly identified the unimplemented server checks without inventing commands.
+
+
+## 5. simulate-transfer
+
+**Status: PASS**
+
+**Test:** Executed the SK-1 workflow against a local Uvicorn server using a fresh temporary SQLite database, unique test users, and a throwaway admin token.
+
+**Evaluation:**
+- `GET /health`: PASS — HTTP 200.
+- Wallet setup: PASS — source started at 1,000 minor units and destination at 0.
+- Idempotency: PASS — initial transfer and exact replay both returned HTTP 201; replay included `Idempotent-Replayed: true`; replay added no wallet ledger entries.
+- Concurrency: PASS — two concurrent 600-unit spends produced one HTTP 201 and one HTTP 422 `INSUFFICIENT_FUNDS`.
+- Final balances: PASS — source 300 and destination 700 minor units.
+- Reconciliation: PASS — status PASS, 4 wallets and 6 ledger entries checked, no problems.
+- Cleanup: PASS — server stopped and the temporary database directory was removed.
+
+**Observation:** The run used only isolated local test data. The admin token was not included in the evaluation output.
