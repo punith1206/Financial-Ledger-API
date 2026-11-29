@@ -1,6 +1,11 @@
 import uuid
+from contextlib import closing
 
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
+
+from app.persistence.database import read_transaction
+from app.persistence.repositories.idempotency_repository import get_idempotency_record
 
 
 def _create_wallet(
@@ -226,6 +231,7 @@ def test_transfer_rejects_malformed_wallet_ids_and_amounts(client: TestClient) -
         assert response.status_code == 400
         assert response.json()["code"] == "BAD_REQUEST"
 
+
 def test_get_transfer_returns_transaction_and_ledger_entries(client: TestClient) -> None:
     source_id = _create_wallet(
         client,
@@ -280,3 +286,145 @@ def test_get_transfer_rejects_malformed_id(client: TestClient) -> None:
 
     assert response.status_code == 400
     assert response.json()["code"] == "BAD_REQUEST"
+
+
+def test_reverse_transfer_restores_balances_and_is_idempotent(
+    client: TestClient,
+) -> None:
+    source_id = _create_wallet(
+        client,
+        name="Alice",
+        email="alice-api-reversal@example.com",
+        balance=1000,
+    )
+    destination_id = _create_wallet(
+        client,
+        name="Bob",
+        email="bob-api-reversal@example.com",
+    )
+    transfer_response = client.post(
+        "/v1/transfers",
+        json=_transfer_body(source_id, destination_id, 250),
+        headers={"Idempotency-Key": "api-reversal-transfer"},
+    )
+    assert transfer_response.status_code == 201
+    original = transfer_response.json()
+
+    reverse_path = f"/v1/transfers/{original['id']}/reversal"
+    reversal = client.post(reverse_path, headers={"Idempotency-Key": "api-reversal-1"})
+    replay = client.post(reverse_path, headers={"Idempotency-Key": "api-reversal-1"})
+
+    assert reversal.status_code == 201
+    assert reversal.json()["type"] == "reversal"
+    assert reversal.json()["source_wallet_id"] == destination_id
+    assert reversal.json()["destination_wallet_id"] == source_id
+    assert [entry["direction"] for entry in reversal.json()["entries"]] == [
+        "CREDIT",
+        "DEBIT",
+    ]
+    assert [entry["wallet_id"] for entry in reversal.json()["entries"]] == [
+        source_id,
+        destination_id,
+    ]
+    assert replay.status_code == 201
+    assert replay.json() == reversal.json()
+    assert replay.headers.get("idempotent-replayed") == "true"
+    assert client.get(f"/v1/wallets/{source_id}").json()["balance_minor"] == 1000
+    assert client.get(f"/v1/wallets/{destination_id}").json()["balance_minor"] == 0
+
+    # Reversing with a fresh key must conflict, while the original transfer stays unchanged.
+    duplicate = client.post(reverse_path, headers={"Idempotency-Key": "api-reversal-2"})
+    original_after_reversal = client.get(f"/v1/transfers/{original['id']}")
+    assert duplicate.status_code == 409
+    assert duplicate.json()["code"] == "CONFLICT"
+    assert original_after_reversal.status_code == 200
+    assert original_after_reversal.json() == original
+
+
+def test_reversal_insufficient_funds_does_not_store_idempotency_key(
+    app: FastAPI,
+    client: TestClient,
+) -> None:
+    source_id = _create_wallet(
+        client,
+        name="Alice",
+        email="alice-api-reversal-funds@example.com",
+        balance=500,
+    )
+    destination_id = _create_wallet(
+        client,
+        name="Bob",
+        email="bob-api-reversal-funds@example.com",
+    )
+    third_id = _create_wallet(
+        client,
+        name="Charlie",
+        email="charlie-api-reversal-funds@example.com",
+    )
+    original = client.post(
+        "/v1/transfers",
+        json=_transfer_body(source_id, destination_id, 100),
+        headers={"Idempotency-Key": "api-reversal-funds-original"},
+    ).json()
+    spent = client.post(
+        "/v1/transfers",
+        json=_transfer_body(destination_id, third_id, 100),
+        headers={"Idempotency-Key": "api-reversal-funds-spend"},
+    )
+    assert spent.status_code == 201
+
+    response = client.post(
+        f"/v1/transfers/{original['id']}/reversal",
+        headers={"Idempotency-Key": "api-reversal-insufficient"},
+    )
+
+    assert response.status_code == 422
+    assert response.json()["code"] == "INSUFFICIENT_FUNDS"
+    assert client.get(f"/v1/wallets/{destination_id}").json()["balance_minor"] == 0
+    with closing(app.state.db_provider.get_connection()) as conn, read_transaction(conn):
+        assert get_idempotency_record(conn, "api-reversal-insufficient") is None
+
+
+def test_reversal_rejects_non_transfer_and_unknown_ids(client: TestClient) -> None:
+    source_id = _create_wallet(
+        client,
+        name="Alice",
+        email="alice-api-reversal-target@example.com",
+        balance=100,
+    )
+    destination_id = _create_wallet(
+        client,
+        name="Bob",
+        email="bob-api-reversal-target@example.com",
+    )
+    opening_id = client.get(f"/v1/wallets/{source_id}/entries").json()["entries"][0][
+        "transaction_id"
+    ]
+    original = client.post(
+        "/v1/transfers",
+        json=_transfer_body(source_id, destination_id, 25),
+        headers={"Idempotency-Key": "api-reversal-target-original"},
+    ).json()
+    reversal = client.post(
+        f"/v1/transfers/{original['id']}/reversal",
+        headers={"Idempotency-Key": "api-reversal-target-reverse"},
+    )
+    assert reversal.status_code == 201
+
+    for idx, transaction_id in enumerate(
+        (opening_id, reversal.json()["id"], str(uuid.uuid4())),
+        start=1,
+    ):
+        response = client.post(
+            f"/v1/transfers/{transaction_id}/reversal",
+            headers={"Idempotency-Key": f"api-reversal-invalid-target-{idx}"},
+        )
+        assert response.status_code == 404
+        assert response.json()["code"] == "NOT_FOUND"
+
+    malformed = client.post(
+        "/v1/transfers/not-a-uuid/reversal",
+        headers={"Idempotency-Key": "api-reversal-malformed-id"},
+    )
+    assert malformed.status_code == 400
+    assert malformed.json()["code"] == "BAD_REQUEST"

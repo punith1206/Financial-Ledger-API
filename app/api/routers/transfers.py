@@ -2,6 +2,7 @@ from fastapi import APIRouter, Header, Request, Response
 from pydantic import BaseModel, StrictInt
 
 from app.domain.rules import validate_idempotency_key
+from app.services.reversal_service import ReversalService
 from app.services.transfer_service import TransferService
 
 router = APIRouter(prefix="/transfers", tags=["transfers"])
@@ -46,6 +47,14 @@ def _service(request: Request) -> TransferService:
     )
 
 
+def _reversal_service(request: Request) -> ReversalService:
+    return ReversalService(
+        db_provider=request.app.state.db_provider,
+        clock_provider=request.app.state.clock_provider,
+        id_provider=request.app.state.id_provider,
+    )
+
+
 @router.post("", response_model=TransferResponse, status_code=201)
 def create_transfer_endpoint(
     payload: CreateTransferRequest,
@@ -66,7 +75,27 @@ def create_transfer_endpoint(
     response.status_code = status_code
     return TransferResponse.model_validate(body)
 
+
 @router.get("/{transfer_id}", response_model=TransferResponse)
 def get_transfer_endpoint(transfer_id: str, request: Request) -> TransferResponse:
     body = _service(request).get_transfer(transfer_id)
+    return TransferResponse.model_validate(body)
+
+
+@router.post(
+    "/{transfer_id}/reversal",
+    response_model=TransferResponse,
+    status_code=201,
+)
+def reverse_transfer_endpoint(
+    transfer_id: str,
+    request: Request,
+    response: Response,
+    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
+) -> TransferResponse:
+    key = validate_idempotency_key(idempotency_key)
+    status_code, body, replayed = _reversal_service(request).create_reversal(transfer_id, key)
+    if replayed:
+        response.headers["Idempotent-Replayed"] = "true"
+    response.status_code = status_code
     return TransferResponse.model_validate(body)
