@@ -18,9 +18,9 @@ GitHub Actions (`.github/workflows/ci.yml`) runs on every push to any branch and
 2. Secret scan of the full Git history (gitleaks).
 3. Install dependencies from `requirements-dev.txt`.
 4. Validate every `SKILL.md` (frontmatter and naming) and every Brain note (structure and wikilinks) with `python -m tools.validate_project_docs`.
-5. Lint with Ruff (`ruff check app tests tools`).
+5. Lint with Ruff (`ruff check app tests tools demo`).
 6. Run the full pytest suite against isolated temporary databases.
-7. Compile all Python files (`python -m compileall`).
+7. Compile application, test, tool and demo Python files (`python -m compileall -q app tests tools demo`).
 
 Pull requests require at least one review before merging.
 
@@ -39,7 +39,7 @@ Pull requests require at least one review before merging.
 | TQ-5 Isolated CI database | `tests/conftest.py` (temporary database per test) and the CI workflow |
 | TQ-6 Integer money | `test_domain_rules.py::test_double_entry_builders_zero_sum_and_integer_precision` (1,000 transfers of 1 minor unit add up exactly) |
 | TQ-7 Skill evaluations | `docs/skill-evaluation.md` |
-| TQ-8 Regression tests | Defect log in Section 5 |
+| TQ-8 Regression tests | [Defect log](../defects.md) |
 | TQ-9 Tamper test | `test_e2e_flow.py` (drops the immutability trigger, alters a ledger row, and expects reconciliation FAIL naming the first broken entry; also a tampered wallet balance), `test_reconciliation_domain.py` |
 
 ### Security testing
@@ -69,10 +69,21 @@ Run on 29 November 2026 (Ubuntu Linux, Python 3.12.3):
 
 ## 5. Defect Log and Regression Tests (TQ-8)
 
-| ID | Defect | Regression test | Status |
-|---|---|---|---|
-| D-001 | Reconciliation only checked that the first ledger entry had sequence number 1, so later sequence gaps were missed. Fixed in commit `7d32099` (PR #35). | `test_reconcile_reports_sequence_gap_even_when_hash_chain_is_valid` in `tests/test_reconciliation_domain.py` | Resolved |
+The canonical defect log, including resolution details and regression-test references, is maintained in [docs/defects.md](../defects.md).
 
 ## 6. Known Limitations
 
 - The test client emits a Starlette/httpx deprecation warning; it does not affect results.
+- The Streamlit UI is a local demonstration client, not a production frontend or authentication boundary.
+
+## 7. Streamlit Demonstration UI Verification
+
+The UI is a separate client for the existing API. Its verification covers:
+
+- Streamlit app startup and initial page render.
+- User and wallet creation.
+- Transfer creation and reversal using idempotency keys.
+- Wallet balance and ledger-entry display, transfer lookup, and reconciliation.
+- API error display and local admin-token entry without hardcoding the token in the UI.
+
+On 2 December 2026, the app was exercised through a temporary local API and isolated SQLite database. The automated Streamlit flow passed user and wallet creation, transfer, reversal and reconciliation. No production service or real credentials were used.
