@@ -52,3 +52,4 @@
 - [[AI-Session-Code-Review-and-Freeze]]
 - [[AI-Session-OpenAPI-Review]]
 - [[AI-Session-Stage-3-Review]]
+- [[AI-Session-Streamlit-Demo]]

@@ -16,8 +16,8 @@ Development will follow the finalized SRS and the approved system architecture.
 | 4. Transfer Management | Implement transfers, double-entry ledger entries and idempotency. |
 | 5. Concurrency and Reversals | Implement transaction locking, balance protection and transfer reversals. |
 | 6. Ledger Reconciliation | Implement debit-credit verification, wallet balance checks and hash-chain verification. |
-| 7. Testing and Documentation | Perform unit, integration and API tests. Complete API documentation and user documentation. |
-| 8. Final Review | Run skill evaluations, regression tests and the required project checks. |
+| 7. Testing and Documentation | Perform unit, integration, API and Streamlit UI checks. Complete API documentation, Streamlit demo instructions and user documentation. |
+| 8. Final Review | Run skill evaluations and regression tests, verify the live demonstration, complete the Stage 4 review, and prepare the final release. |
 
 ## 3. Task Dependencies
 
@@ -28,7 +28,8 @@ The development phases follow this order:
 3. User and wallet management must be available before transfers.
 4. Transfer implementation is required before reversal and reconciliation testing.
 5. Testing and documentation are updated throughout development.
-6. Final review is performed before project submission.
+6. The Streamlit demonstration client is implemented after its required API endpoints are available; it calls the API and does not implement ledger behavior.
+7. Final review and the live demonstration are performed after implementation, testing and documentation are complete.
 
 ## 4. Stage 2 Team Responsibilities
 
@@ -59,3 +60,5 @@ The implementation follows these functional requirements:
 - FR-3: Concurrency
 - FR-4: Immutable Audit Trail and Reversals
 - FR-5: Ledger Reconciliation
+
+The Streamlit application is a supplementary demonstration client for the API, not an additional SRS functional requirement.

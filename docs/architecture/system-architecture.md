@@ -2,9 +2,9 @@
 
 ## 1. Overview
 
-The Financial Ledger & Digital Wallet API is a REST-based backend application that manages users, wallets and financial transactions using double-entry accounting.
+The Financial Ledger & Digital Wallet API is a REST-based backend application that manages users, wallets and financial transactions using double-entry accounting. A separate Streamlit demonstration client calls the API over HTTP; it contains no ledger or transaction business logic.
 
-The system uses FastAPI and SQLite and is designed as a single deployable application.
+The backend uses FastAPI and SQLite and is designed as a single deployable application. The demonstration client is a separate, optional local process.
 
 ## 2. Architecture Style
 
@@ -30,8 +30,9 @@ Each layer has a separate responsibility.
 | Hashing | hashlib (SHA-256) |
 | Testing | pytest |
 | API Documentation | OpenAPI / Swagger |
+| Optional demonstration client | Streamlit and requests |
 
-The technology selection is documented in [[ADR-001-technology-stack]].
+The backend technology selection is documented in [[ADR-001-technology-stack]]. The optional demonstration client does not change the backend stack.
 
 ## 4. System Layers
 
@@ -77,10 +78,20 @@ The system uses three provider interfaces as required by the SRS:
 
 These interfaces allow tests to use substitute implementations.
 
+### 4.6 Demonstration Client
+
+- Runs separately from the FastAPI backend using Streamlit.
+- Sends HTTP requests to the existing REST API. The API base URL defaults to
+  `http://127.0.0.1:8000` and can be set with `LEDGER_API_URL`.
+- Demonstrates user and wallet creation, transfers, reversals, wallet balances and ledger entries, transfer lookup, and reconciliation.
+- Keeps financial rules, authorization checks and database operations in the API.
+- Is intended for local demonstration, not production user authentication or credential storage.
+
 ## 5. Main Components
 
 | Component | Responsibility |
 |---|---|
+| Streamlit demonstration UI | Local demonstration client for the REST API |
 | User API | User creation |
 | Wallet API | Wallet creation and balance retrieval |
 | Transfer API | Transfer creation and retrieval |
@@ -170,7 +181,7 @@ Idempotency checks and record creation happen within the same transaction as the
 
 ## 9. Deployment
 
-The application runs as a single FastAPI service using Uvicorn and one SQLite database file.
+The backend runs as a single FastAPI service using Uvicorn and one SQLite database file. For demonstrations, run the Streamlit client as a separate process configured to call that API.
 
 No external payment gateway or distributed database is required.
 
@@ -182,6 +193,8 @@ No external payment gateway or distributed database is required.
 - [[SQLite-WAL-Mode]]
 - `docs/architecture/component-design.md`
 - `docs/diagrams/er-diagram.mmd`
+- `README.md` (local Streamlit demonstration setup)
+- `docs/testing/test-plan.md`
 
 ## 11. Related Requirements
 

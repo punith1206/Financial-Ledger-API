@@ -22,6 +22,7 @@ A REST API for managing digital wallets and financial transactions using a doubl
 - Pydantic
 - Uvicorn
 - pytest
+- Streamlit (local demonstration client)
 
 ## Current Status
 
@@ -30,7 +31,8 @@ A REST API for managing digital wallets and financial transactions using a doubl
 - Stage 3: Core implementation and OpenAPI documentation completed and merged through PRs #32-#36.
 - Stage 3 review and defect log: Recorded in [[Stage-3-Review]] and merged in PR #38.
 - Stage 3 closeout (simulate-transfer skill, documentation validation and CI checks): merged in PR #38.
-- Stage 4 demonstration and release deliverables remain.
+- Streamlit demonstration UI: implemented as a separate client of the existing API.
+- Stage 4 live demonstration, final review and release deliverables remain.
 - Required skill evaluations: Recorded under TQ-7, including the SK-1 evaluation.
 
 ## Related Documents

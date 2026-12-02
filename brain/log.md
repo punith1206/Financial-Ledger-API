@@ -66,3 +66,9 @@
 - Added `docs/testing/test-plan.md` with the test strategy, CI plan, TQ-1 to TQ-9 mapping and results.
 - Updated the traceability matrix and Stage 3 notes after PR #38 merged.
 - Added [[ADR-003-concurrency-control]] and [[ADR-004-idempotency-and-ledger-hash-chain]], citing the concurrency, idempotency and hashing research notes.
+
+## 2 December 2026
+
+- Added a separate Streamlit demonstration client that uses the existing FastAPI endpoints; no ledger or transaction logic was moved into the UI.
+- Updated the README, architecture, test plan, changelog and CI so the demo is documented and its Python files are linted and compiled.
+- Added `docs/defects.md` as the canonical TQ-8 defect log and linked it from the test plan.

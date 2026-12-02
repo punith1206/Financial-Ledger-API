@@ -26,7 +26,7 @@ Assess the status of the Financial Ledger & Digital Wallet API after the impleme
 ## Outputs
 
 - Re-run `local-check` evaluation and corrected `AGENTS.md` (PR #38).
-- Detailed defect log (D-001, D-002) in [[Stage-3-Review]].
+- D-001, the reconciliation sequence-gap defect, and its regression test were recorded in [[Stage-3-Review]].
 - `docs/testing/test-plan.md`, real concurrency tests, [[ADR-003-concurrency-control]] and [[ADR-004-idempotency-and-ledger-hash-chain]].
 
 ## Human Review

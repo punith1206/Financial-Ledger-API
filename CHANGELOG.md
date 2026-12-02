@@ -2,6 +2,12 @@
 
 All notable changes to the Financial Ledger & Digital Wallet API are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- **Streamlit demonstration UI:** added a separate client for creating users and wallets, making and reversing transfers, viewing wallet ledger entries and balances, looking up transfers, and running reconciliation through the existing API.
+
 ## [1.0.0] - 2026-11-29
 
 ### Added

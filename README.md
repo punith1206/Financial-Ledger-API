@@ -68,6 +68,18 @@ Check that the server is running:
 
 The checked-in API specification is [docs/openapi.json](./docs/openapi.json).
 
+## Run the Streamlit demonstration UI
+
+Install the project dependencies using the setup instructions above. Start the API in one terminal, then start the demonstration UI from the repository root in another:
+
+```sh
+python -m streamlit run demo/streamlit_app.py
+```
+
+The UI opens at <http://localhost:8501> and connects to `http://127.0.0.1:8000` by
+default. Set `LEDGER_API_URL` if the API is running at a different address. Set
+`ADMIN_TOKEN` when starting the API to enable reconciliation; enter that local token in the UI when prompted. The UI demonstrates user and wallet creation, transfers, reversals, wallet ledger entries, transfer lookups, and reconciliation. Amounts are entered as integer minor units (paise or cents). Transfer and reversal retries must reuse the same idempotency key.
+
 ## Quick API example
 
 Create a user:
@@ -122,5 +134,5 @@ Supported currencies are INR and USD. All monetary amounts are integer minor uni
 | Name | Roll number |
 |---|---|
 | Laksh Chovatiya | BT2024056 |
-| Punith Reddy | IMT2024041 |
+| Punith M Reddy | IMT2024041 |
 | Jadai Sai Rugved | IMT2024051 |
