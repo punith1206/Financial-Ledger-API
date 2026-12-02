@@ -26,9 +26,11 @@ This matrix connects the project requirements with their related issues, pull re
 | SK-3: brain-ingest | Existing Stage 1 work | Existing Stage 1 PR | Completed - evaluated under TQ-7 | [[Double-Entry-Bookkeeping]] |
 | SK-4: brain-refine | [#8](https://github.com/punith1206/Financial-Ledger-API/issues/8) | [#11](https://github.com/punith1206/Financial-Ledger-API/pull/11) | PASS under TQ-7; evaluation report notes the PR step was pending | [[Ledger-Design]] |
 | SK-5: brain-query | [#9](https://github.com/punith1206/Financial-Ledger-API/issues/9) | [#12](https://github.com/punith1206/Financial-Ledger-API/pull/12) | Completed - evaluated under TQ-7 | [[Ledger-Reconciliation]] |
+| Supplementary Streamlit demo UI (not an SRS functional requirement) | [#42](https://github.com/punith1206/Financial-Ledger-API/issues/42) | [#41](https://github.com/punith1206/Financial-Ledger-API/pull/41) | Local demo flow manually verified; 82 tests passed; Ruff and compilation passed | [README](../../README.md); [architecture](../architecture/system-architecture.md); [test plan](../testing/test-plan.md); [demo Brain note](../../brain/projects/AI-Session-Streamlit-Demo.md) |
 
 ## 3. Traceability Notes
 
 - The implementation issues and PRs in Section 1 are closed and merged.
 - The SK-1 skill, the doc validator and the Stage 3 closeout docs were added in issue #37 and merged in PR #38.
+- The supplementary Streamlit demonstration UI is tracked under issue #42 and PR #41; PR #41 is open and the UI does not add an SRS functional requirement.
 - Keep this matrix current as work, tests, skill evaluations and Brain notes are added or changed.
